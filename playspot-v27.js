@@ -191,7 +191,7 @@
 (() => {
   const CONSENT_KEY = 'playspot_cookie_consent_v2';
   const isRu = document.documentElement.lang?.toLowerCase().startsWith('ru');
-  const CFG = Object.assign({ metaPixelId: '', ga4Id: '', googleAdsId: '' }, window.WSOD_PIXEL_CONFIG || {});
+  const CFG = Object.assign({ metaPixelId: '', ga4Id: '', googleAdsId: '', clarityId: '' }, window.WSOD_PIXEL_CONFIG || {});
   window.dataLayer = window.dataLayer || [];
   function gtag(){ window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
@@ -200,12 +200,28 @@
     analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500
   });
   function clearMarketingCookies() {
-    ['_fbp', '_fbc', '_ga', '_gid', '_gat', '_gcl_au', '_ttp'].forEach(name => {
+    ['_fbp', '_fbc', '_ga', '_gid', '_gat', '_gcl_au', '_ttp', '_clck', '_clsk'].forEach(name => {
       document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
       document.cookie = `${name}=; Max-Age=0; path=/; domain=${location.hostname}; SameSite=Lax`;
     });
   }
   let pixelsBooted = false;
+  function bootClarityDeferred() {
+    if (!CFG.clarityId || document.getElementById('wsod-clarity-tag')) return;
+    const run = () => {
+      if (document.getElementById('wsod-clarity-tag')) return;
+      document.querySelectorAll('form,input,textarea,select').forEach(el => el.setAttribute('data-clarity-mask', 'true'));
+      window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+      const s = document.createElement('script'); s.id = 'wsod-clarity-tag'; s.async = true;
+      s.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(CFG.clarityId);
+      document.head.appendChild(s);
+    };
+    setTimeout(() => {
+      if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
+      else run();
+    }, 2400);
+  }
   function bootConsentedPixels() {
     if (pixelsBooted) return;
     pixelsBooted = true;
@@ -229,6 +245,7 @@
       window.fbq('init', CFG.metaPixelId);
       window.fbq('track', 'PageView');
     }
+    if (CFG.clarityId) bootClarityDeferred();
   }
   document.addEventListener('click', e => {
     try { if (localStorage.getItem(CONSENT_KEY) !== 'accepted') return; } catch { return; }
