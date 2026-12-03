@@ -191,7 +191,7 @@
 (() => {
   const CONSENT_KEY = 'playspot_cookie_consent_v2';
   const isRu = document.documentElement.lang?.toLowerCase().startsWith('ru');
-  const CFG = Object.assign({ metaPixelId: '', ga4Id: '', googleAdsId: '', clarityId: '' }, window.WSOD_PIXEL_CONFIG || {});
+  const CFG = Object.assign({ metaPixelId: '', ga4Id: '', googleAdsId: '', clarityId: 'zn9u7eomu3' }, window.WSOD_PIXEL_CONFIG || {});
   window.dataLayer = window.dataLayer || [];
   function gtag(){ window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
