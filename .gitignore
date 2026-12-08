@@ -1,0 +1,8 @@
+.env
+.env.*
+*.db
+*.db-*
+*.zip
+*.sh
+online-image-audit.csv
+playspot-v*/

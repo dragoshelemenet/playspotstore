@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- Title and Description -->
@@ -87,7 +87,7 @@
   <!-- ROBOTO MONO (Existing) -->
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
   <!-- BOXICONS -->
-  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous">
   <!-- Favicon as an emoji -->
   <link rel="icon" href="media/play-spot-logo-v4.webp">
 
@@ -1576,6 +1576,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://playspotstore.online/ru.html#speakable","url":"https://playspotstore.online/ru.html","inLanguage":"ru-MD","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".seo-detail-description",".guide-toc-sxo"]}}</script>
 <link rel="alternate" type="application/rss+xml" title="PlaySpotStore RSS" href="/ru/feed.xml">
 <link rel="manifest" href="/site.webmanifest">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://www.google.com https://googleads.g.doubleclick.net https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https://unpkg.com https://fonts.gstatic.com; connect-src 'self' https://wsod.cloud https://www.wsod.cloud https://unpkg.com https://shared.fastly.steamstatic.com https://cdn.akamai.steamstatic.com https://images.weserv.nl https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net https://connect.facebook.net https://www.facebook.com https://www.clarity.ms https://*.clarity.ms; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://td.doubleclick.net https://www.facebook.com; upgrade-insecure-requests">
 </head>
 <body>
 
@@ -1958,9 +1959,11 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener("click", e => {
     // Skip if it's data-category link
     if (link.getAttribute("data-category-id")) return;
-    if (link.getAttribute("href") === "#") return;
+    const rawHref = link.getAttribute("href") || "";
+    if (rawHref === "#") return;
+    if (!/^#[A-Za-z0-9_-]+$/.test(rawHref)) return;
     e.preventDefault();
-    const t = document.querySelector(link.getAttribute("href"));
+    const t = document.getElementById(rawHref.slice(1));
     if (t) t.scrollIntoView({ behavior: "smooth" });
     mainMenu.classList.remove("active");
     hamburger.classList.remove("active");
@@ -2115,6 +2118,15 @@ function openGame(id, cat) {
     .catch(err => console.error(`Error fetching single ${cat} game:`, err));
 }
 
+function pEscHtml(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function pSafeUrl(u, fallback) {
+  const s = String(u || "").trim();
+  if (/^(https?:\/\/|\/|media\/|data:image\/)/i.test(s)) return pEscHtml(s);
+  return fallback || "#";
+}
+
 function showGameModal(g) {
   const productModal = document.getElementById("product-modal");
   const details = document.getElementById("product-details");
@@ -2123,19 +2135,20 @@ function showGameModal(g) {
   // Build a carousel from image fields
   const imgs = Object.keys(g).filter(k => k.startsWith("image") && g[k]).map(k => g[k]);
   let carouselHTML = '<div class="carousel">';
+  const safeTitle = pEscHtml(g.title || 'Игра');
 
   if (imgs.length > 0) {
     imgs.forEach((img, i) => {
       carouselHTML += `
         <div class="carousel-item ${i === 0 ? 'active' : ''}">
-          <img src="${img}" alt="${g.title || 'Игра'}" style="width:100%;" />
+          <img src="${pSafeUrl(img, '')}" alt="${safeTitle}" style="width:100%;" />
         </div>`;
     });
   } else {
     // Fallback if only g.image
     carouselHTML += `
       <div class="carousel-item active">
-        <img src="${g.image}" alt="${g.title || 'Игра'}" style="width:100%;" />
+        <img src="${pSafeUrl(g.image, '')}" alt="${safeTitle}" style="width:100%;" />
       </div>`;
   }
 
@@ -2146,10 +2159,10 @@ function showGameModal(g) {
 
   details.innerHTML = `
     ${carouselHTML}
-    <h2 style="color: var(--secondary-neon);">${g.title}</h2>
-    <p>${g.description || ""}</p>
-    <p><strong>Цена:</strong> ${g.price || "Уточняйте при обращении"}</p>
-    <button class="shop-now-button-modal" data-link="${g.link || '#'}" aria-label="Заказать ${g.title}">
+    <h2 style="color: var(--secondary-neon);">${pEscHtml(g.title)}</h2>
+    <p>${pEscHtml(g.description || "")}</p>
+    <p><strong>Цена:</strong> ${pEscHtml(g.price || "Уточняйте при обращении")}</p>
+    <button class="shop-now-button-modal" data-link="${pSafeUrl(g.link, '#')}" aria-label="Заказать ${safeTitle}">
       Заказать 
     </button>
   `;
