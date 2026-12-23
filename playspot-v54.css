@@ -750,6 +750,34 @@ body .hero .category-deck > .category-tile span {
     inset 0 1px 0 rgba(255, 255, 255, 0.52) !important;
 }
 
+/* Floating Call Button positioned right beside the RU/RO switcher */
+.floating-call-button {
+  right: 70px !important;
+}
+.floating-call-button svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+@media (max-width: 600px) {
+  .floating-call-button {
+    right: 54px !important;
+  }
+  .floating-call-button svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+@media (max-width: 375px) {
+  .floating-call-button {
+    right: 44px !important;
+  }
+  .floating-call-button svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
 /* Catalog Discovery Section (P29) — Liquid Glass Cards */
 body section.p29-seo-discovery {
   background:
