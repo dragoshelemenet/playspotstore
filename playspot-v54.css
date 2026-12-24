@@ -1578,10 +1578,14 @@ body .p54-feature-icon {
   color: #74ffc8;
   font-size: 20px;
 }
+body section.features .feature .p54-feature-icon i,
 body .p54-feature-icon i {
   margin: 0 !important;
+  padding: 0 !important;
   font-size: 20px !important;
   line-height: 1 !important;
+  display: block !important;
+  animation: none !important;
 }
 body .p54-feature-summary h3 {
   flex: 1 1 auto;
