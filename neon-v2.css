@@ -1,6 +1,6 @@
 /* PlaySpotStore Neon V2 — richer cinematic lighting and premium store surfaces.
    Additive overrides: preserves the original catalog, search and modal JavaScript. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('/assets/fonts/local.css');
 :root {
   --primary-neon: #64f996;
   --secondary-neon: #5cf3dc;
