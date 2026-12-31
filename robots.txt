@@ -1,3 +1,9 @@
+# PlaySpotStore (https://playspotstore.online) — AI & Search Crawler Notice
+# For a clean, low-token Markdown sitemap of all public pages:
+#   https://playspotstore.online/llm-sitemap.md
+# Summary & overview: https://playspotstore.online/llms.txt
+# Standard XML sitemap: https://playspotstore.online/sitemap.xml
+
 User-agent: *
 Allow: /
 Disallow: /playspot-v*/
@@ -27,6 +33,26 @@ Allow: /
 Disallow: /playspot-v*/
 
 User-agent: Applebot
+Allow: /
+Disallow: /playspot-v*/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /playspot-v*/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /playspot-v*/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /playspot-v*/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /playspot-v*/
+
+User-agent: Applebot-Extended
 Allow: /
 Disallow: /playspot-v*/
 
