@@ -146,8 +146,8 @@
       sep.textContent = '·';
       const wrap = document.createElement('span');
       wrap.innerHTML = isRu
-        ? 'Сайт и SEO: <a href="https://www.wsod.cloud" target="_blank" rel="noopener" class="p54-wsod-credit">www.wsod.cloud</a>'
-        : 'Website &amp; SEO de <a href="https://www.wsod.cloud" target="_blank" rel="noopener" class="p54-wsod-credit">www.wsod.cloud</a>';
+        ? 'Сайт и SEO: <a href="https://www.wsod.cloud" target="_blank" rel="nofollow noopener" class="p54-wsod-credit">www.wsod.cloud</a>'
+        : 'Website &amp; SEO de <a href="https://www.wsod.cloud" target="_blank" rel="nofollow noopener" class="p54-wsod-credit">www.wsod.cloud</a>';
       seoFooter.appendChild(sep);
       seoFooter.appendChild(wrap);
     }
