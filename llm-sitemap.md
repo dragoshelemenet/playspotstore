@@ -1,5 +1,7 @@
 # PlaySpotStore (playspotstore.online) — LLM Markdown Sitemap
 
+> Page content: https://playspotstore.online/llm-content.md
+
 > Clean, low-token Markdown index of all public indexable pages on https://playspotstore.online.
 > Generated from https://playspotstore.online/sitemap.xml on 2026-12-31.
 > Total URLs indexed: 763
